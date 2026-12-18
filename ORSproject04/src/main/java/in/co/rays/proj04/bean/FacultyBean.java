@@ -1,5 +1,6 @@
 package in.co.rays.proj04.bean;
 
+import java.sql.ResultSet;
 import java.util.Date;
 
 public class FacultyBean extends BaseBean {
@@ -112,4 +113,23 @@ public class FacultyBean extends BaseBean {
 		this.subjectname = subjectname;
 	}
 
+	public void setResultset(ResultSet rs) {
+		try {
+			this.setFirstname(rs.getString("FirstName"));
+			this.setLastname(rs.getString("LastName"));
+			this.setDob(rs.getDate("Dob"));
+			this.setGender(rs.getString("Gender"));
+			this.setEmail(rs.getString("Email"));
+			this.setCollegeid(rs.getLong("CollegeId"));
+			this.setCollegename(rs.getString("CollegeName"));
+			this.setCourseid(rs.getLong("CourseId"));
+			this.setCoursename(rs.getString("CourseName"));
+			this.setSubjectid(rs.getLong("SubjectId"));
+			this.setSubjectname(rs.getString("SubjectName"));
+
+		} catch (Exception e) {
+			e.printStackTrace();
+
+		}
+	}
 }

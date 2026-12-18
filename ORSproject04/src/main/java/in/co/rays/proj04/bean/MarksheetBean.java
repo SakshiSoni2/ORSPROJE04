@@ -1,5 +1,7 @@
 package in.co.rays.proj04.bean;
 
+import java.sql.ResultSet;
+
 public class MarksheetBean extends BaseBean {
 
 	private String rollno;
@@ -57,4 +59,17 @@ public class MarksheetBean extends BaseBean {
 		this.maths = maths;
 	}
 
+	public void setReslutset(ResultSet rs) {
+		try {
+			this.setRollno(rs.getString("Rollno"));
+			this.setStudentid(rs.getLong("StudentId"));
+			this.setName(rs.getString("Name"));
+			this.setPhysics(rs.getInt("Physics"));
+			this.setChemistry(rs.getInt("Chemistry"));
+			this.setMaths(rs.getInt("Maths"));
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
 }

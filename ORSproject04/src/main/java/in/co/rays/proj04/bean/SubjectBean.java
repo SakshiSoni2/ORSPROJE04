@@ -1,5 +1,7 @@
 package in.co.rays.proj04.bean;
 
+import java.sql.ResultSet;
+
 public class SubjectBean extends BaseBean {
 	private String name;
 	private Long courceid;
@@ -38,4 +40,16 @@ public class SubjectBean extends BaseBean {
 		this.descripation = descripation;
 	}
 
+	public void setRusltset(ResultSet rs) {
+		try {
+			this.setName(rs.getString("Name"));
+			this.setCourceid(rs.getLong("CourseId"));
+			this.setCoursename(rs.getString("CourseName"));
+			this.setDescripation(rs.getString("Descripation"));
+
+		} catch (Exception e) {
+			e.printStackTrace();
+
+		}
+	}
 }

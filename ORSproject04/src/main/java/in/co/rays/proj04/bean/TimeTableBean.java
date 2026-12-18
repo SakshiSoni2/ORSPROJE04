@@ -1,5 +1,6 @@
 package in.co.rays.proj04.bean;
 
+import java.sql.ResultSet;
 import java.util.Date;
 
 public class TimeTableBean extends BaseBean {
@@ -76,4 +77,19 @@ public class TimeTableBean extends BaseBean {
 		this.subjectname = subjectname;
 	}
 
+	public void setResultset(ResultSet rs) {
+		try {
+			this.setSemester(rs.getString("Semester"));
+			this.setDescripation(rs.getString("Descripation"));
+			this.setExamdate(rs.getDate("Examdate"));
+			this.setExamtime(rs.getString("Examtime"));
+			this.setCourseid(rs.getLong("CourseId"));
+			this.setCoursename(rs.getString("CourseName"));
+			this.setSubjectid(rs.getLong("SubjectId"));
+			this.setSubjectname(rs.getNString("SubjectName"));
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
 }

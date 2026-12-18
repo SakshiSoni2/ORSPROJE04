@@ -18,7 +18,7 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
 			PreparedStatement pstmt = conn
-					.prepareStatement("insert into " + getTable() + " value(?,?,?,?,?,?,?,?,?,?)");
+					.prepareStatement("insert into " + getTable() + " values(?,?,?,?,?,?,?,?,?,?)");
 			pstmt.setInt(1, nextPK());
 			pstmt.setString(2, bean.getName());
 			pstmt.setString(3, bean.getAddress());
@@ -42,27 +42,25 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 	}
 
 	@Override
-	
+
 	public void update(CollegeBean bean) throws ApplicationException, DuplicateRecordException {
 		Connection conn = null;
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
-			
-			// Query me 8 placeholders (?) hain
-			PreparedStatement pstmt = conn.prepareStatement("UPDATE " + getTable() 
+
+			PreparedStatement pstmt = conn.prepareStatement("UPDATE " + getTable()
 					+ " SET Name = ?, Address = ?, State = ?, City = ?, PhoneNo = ?, CreatedBy = ?, ModifiedBy = ? WHERE id = ?");
-			
-			// Yahan 1 se lekar 8 tak poore parameters set hone chahiye:
-			pstmt.setString(1, bean.getName());       
-			pstmt.setString(2, bean.getAddress());   
-			pstmt.setString(3, bean.getState());     
-			pstmt.setString(4, bean.getCity());      
-			pstmt.setString(5, bean.getPhoneno());   
-			pstmt.setString(6, bean.getCreatedBy()); 
+
+			pstmt.setString(1, bean.getName());
+			pstmt.setString(2, bean.getAddress());
+			pstmt.setString(3, bean.getState());
+			pstmt.setString(4, bean.getCity());
+			pstmt.setString(5, bean.getPhoneno());
+			pstmt.setString(6, bean.getCreatedBy());
 			pstmt.setString(7, bean.getModifiedBy());
-			pstmt.setLong(8, bean.getId());          
-			
+			pstmt.setLong(8, bean.getId());
+
 			pstmt.executeUpdate();
 			conn.commit();
 
@@ -109,10 +107,7 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 		if (bean.getPhoneno() != null && bean.getPhoneno().length() > 0) {
 			sql.append("and phoneno like'" + bean.getPhoneno() + "%'");
 		}
-	
-	if (bean.getCreatedBy() != null && bean.getCreatedBy().length() > 0) {
-		sql.append("and createdBy like'" + bean.getCreatedBy() + "%'");
-	}
+
 		return sql.toString();
 	}
 

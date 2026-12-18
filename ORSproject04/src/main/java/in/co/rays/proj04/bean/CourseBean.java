@@ -1,5 +1,6 @@
 package in.co.rays.proj04.bean;
 
+import java.sql.ResultSet;
 import java.util.Date;
 
 public class CourseBean extends BaseBean {
@@ -21,5 +22,13 @@ public class CourseBean extends BaseBean {
 	public void setDuration(String duration) {
 		this.duration = duration;
 	}
-
+public void setResultset(ResultSet rs) {
+	try {
+		this.setName(rs.getString("Name"));
+		this.setDuration(rs.getString("duration"));
+		
+	}catch(Exception e) {
+		e.printStackTrace();
+	}
+}
 }

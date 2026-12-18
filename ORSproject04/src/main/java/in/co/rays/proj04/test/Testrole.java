@@ -16,7 +16,7 @@ public class Testrole {
 		 //add();
 		// delete();
 		//update();
-		//serch();
+		//list();
 		findByPK();
 		
 	}
@@ -54,9 +54,10 @@ public class Testrole {
 		System.out.print(bean);
 	}
 
-	private static void serch() {
+	private static void list() {
 		RoleBean bean = new RoleBean();
 		RoleModel md = new RoleModel();
+		
 		List<RoleBean> list = md.list();
 		for (RoleBean role : list) {
 			System.out.println("ID: " + role.getId());
