@@ -7,6 +7,10 @@ public class EmailMessage {
 	private String bcc = null;
 	private String subject = null;
 	private String message = null;
+	
+	//img send
+	private String imagePath = null;
+	
 	private int messageType = TEXT_MSG;
 
 	public static final int HTML_MSG = 1;
@@ -67,5 +71,14 @@ public class EmailMessage {
 
 	public void setMessageType(int messageType) {
 		this.messageType = messageType;
+	}
+	
+	//Img send
+	public String getImagePath() {
+	    return imagePath;
+	}
+
+	public void setImagePath(String imagePath) {
+	    this.imagePath = imagePath;
 	}
 }

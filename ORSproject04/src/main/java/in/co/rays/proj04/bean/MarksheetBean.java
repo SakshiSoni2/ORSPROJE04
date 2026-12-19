@@ -61,12 +61,13 @@ public class MarksheetBean extends BaseBean {
 
 	public void setReslutset(ResultSet rs) {
 		try {
-			this.setRollno(rs.getString("Rollno"));
-			this.setStudentid(rs.getLong("StudentId"));
-			this.setName(rs.getString("Name"));
-			this.setPhysics(rs.getInt("Physics"));
-			this.setChemistry(rs.getInt("Chemistry"));
-			this.setMaths(rs.getInt("Maths"));
+			super.setResultset(rs);
+			this.setRollno(rs.getString("roll_no"));
+			this.setStudentid(rs.getLong("student_id"));
+			this.setName(rs.getString("name"));
+			this.setPhysics(rs.getInt("physics"));
+			this.setChemistry(rs.getInt("chemistry"));
+			this.setMaths(rs.getInt("maths"));
 
 		} catch (Exception e) {
 			e.printStackTrace();

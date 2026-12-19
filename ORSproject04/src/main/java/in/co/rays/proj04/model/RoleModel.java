@@ -16,12 +16,12 @@ public class RoleModel extends BaseModel<RoleBean> {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
 			PreparedStatement pstmt = conn.prepareStatement(
-					"update " + getTable() + " set Name=?,Description =?,CreatedBy=?,ModefiedBy=? ,Where id = ?");
-			pstmt.setString(2, bean.getName());
-			pstmt.setString(3, bean.getDescription());
-			pstmt.setString(4, bean.getCreatedBy());
-			pstmt.setString(5, bean.getModifiedBy());
-			pstmt.setLong(1, bean.getId());
+					"update " + getTable() + " set Name=?,Description =?,Created_By=?,Modified_By=? Where id = ?");
+			pstmt.setString(1, bean.getName());
+			pstmt.setString(2, bean.getDescription());
+			pstmt.setString(3, bean.getCreatedBy());
+			pstmt.setString(4, bean.getModifiedBy());
+			pstmt.setLong(5, bean.getId());
 
 			pstmt.executeUpdate();
 			conn.commit();

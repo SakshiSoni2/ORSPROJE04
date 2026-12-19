@@ -19,7 +19,7 @@ public class TimeTableModel extends BaseModel<TimeTableBean> {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
 			PreparedStatement pstmt = conn
-					.prepareStatement("insert into " + getTable() + "values(?,?,?,?,?,?,?,?,?,?,?,?,?)");
+					.prepareStatement("insert into " + getTable() + " values(?,?,?,?,?,?,?,?,?,?,?,?,?)" );
 			pstmt.setLong(1, nextPK());
 			pstmt.setString(2, bean.getSemester());
 			pstmt.setString(3, bean.getDescripation());
@@ -50,23 +50,24 @@ public class TimeTableModel extends BaseModel<TimeTableBean> {
 	public void update(TimeTableBean bean) throws ApplicationException, DuplicateRecordException {
 		Connection conn = null;
 		try {
-			JDBCDataSource.getConnection();
+			conn=JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
-			PreparedStatement pstmt = conn.prepareStatement("update" + getTable()
-					+ "set semester=?,descripation=?,exam_date=?,exam_time=?,course_id=?,course_name=?,created_by=?, modified_by=?,modified_datetime=?");
-			pstmt.setLong(1, nextPK());
-			pstmt.setString(2, bean.getSemester());
-			pstmt.setString(3, bean.getDescripation());
-			pstmt.setDate(4, new java.sql.Date(bean.getExamdate().getTime()));
-			pstmt.setString(5, bean.getExamtime());
-			pstmt.setLong(6, bean.getCourseid());
-			pstmt.setString(7, bean.getCoursename());
-			pstmt.setLong(8, bean.getSubjectid());
-			pstmt.setString(9, bean.getSubjectname());
-			pstmt.setString(10, bean.getCreatedBy());
-			pstmt.setString(11, bean.getModifiedBy());
-			pstmt.setTimestamp(12, bean.getCreatedDatetime());
-			pstmt.setTimestamp(13, bean.getModifiedDatetime());
+			PreparedStatement pstmt = conn.prepareStatement(" update" + getTable()
+					+ "set semester=?,descripation=?,exam_date=?,exam_time=?,course_id=?,course_name=?,subject_id=?,subject_name=?,created_by=?, modified_by=? where id=? ");
+			
+			pstmt.setString(1, bean.getSemester());
+			pstmt.setString(2, bean.getDescripation());
+			pstmt.setDate(3, new java.sql.Date(bean.getExamdate().getTime()));
+			pstmt.setString(4, bean.getExamtime());
+			pstmt.setLong(5, bean.getCourseid());
+			pstmt.setString(6, bean.getCoursename());
+			pstmt.setLong(7, bean.getSubjectid());
+			pstmt.setString(8, bean.getSubjectname());
+			pstmt.setString(9, bean.getCreatedBy());
+			pstmt.setString(10, bean.getModifiedBy());
+			pstmt.setTimestamp(11, bean.getCreatedDatetime());
+			pstmt.setTimestamp(12, bean.getModifiedDatetime());
+			pstmt.setLong(13, nextPK());
 			pstmt.executeUpdate();
 			conn.commit();
 		} catch (Exception e) {
@@ -82,13 +83,13 @@ public class TimeTableModel extends BaseModel<TimeTableBean> {
 	@Override
 	public String getTable() {
 
-		return null;
+		return "st_timetable";
 	}
 
 	@Override
 	public TimeTableBean getBean() {
 
-		return null;
+		return  new TimeTableBean();
 	}
 
 	@Override

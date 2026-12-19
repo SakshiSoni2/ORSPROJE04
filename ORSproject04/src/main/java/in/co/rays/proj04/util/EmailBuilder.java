@@ -2,6 +2,10 @@ package in.co.rays.proj04.util;
 
 import java.util.HashMap;
 
+//1. EmailBuilder
+
+//Email ka content / HTML message prepare karta hai
+
 public class EmailBuilder {
 	public static String getUserRegistrationMessage(HashMap<String, String> map) {
 		StringBuilder msg = new StringBuilder();
@@ -52,4 +56,6 @@ public class EmailBuilder {
 
 		return msg.toString();
 	}
+
 }
+

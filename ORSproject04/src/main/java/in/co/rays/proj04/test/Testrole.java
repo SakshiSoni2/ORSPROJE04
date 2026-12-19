@@ -15,9 +15,9 @@ public class Testrole {
 	public static void main(String[] args) {
 		 //add();
 		// delete();
-		//update();
+		update();
 		//list();
-		findByPK();
+		//findByPK();
 		
 	}
 
@@ -73,13 +73,13 @@ System.out.println ("MODIFIEDEDATETIME :"+role.getModifiedDatetime());
 		
 		RoleBean bean = new RoleBean();
 		RoleModel model= new RoleModel ();
-		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 		
-		bean.setId(1);
-	bean.setName("ram");
-	bean.setDescription("kaal");
-	bean.setCreatedBy("ram");
-	bean.setModifiedBy("ram");
+		
+	bean.setId(2);
+	bean.setName("loveee");
+	bean.setDescription("gillll");
+	bean.setCreatedBy("love");
+	bean.setModifiedBy("love");
 	
 	bean.setCreatedDatetime(new Timestamp(new Date().getTime()));
 	bean.setModifiedDatetime(new Timestamp(new Date().getTime()));

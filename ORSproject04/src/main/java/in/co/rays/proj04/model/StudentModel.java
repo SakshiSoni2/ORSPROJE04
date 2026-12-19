@@ -50,22 +50,20 @@ public class StudentModel extends BaseModel<StudentBean> {
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
-			PreparedStatement pstmt = conn.prepareStatement("update" + getTable() + "set"
-					+ "first_name=?,last_name=?,dob=?,gender=?,mobile_no=?,email=?,college_id=?,"
-					+ "college_name=?,created_by=?,modified_by=?,modified_datetime=?");
-			pstmt.setLong(1, nextPK());
-			pstmt.setString(2, bean.getFirstname());
-			pstmt.setString(3, bean.getLastname());
-			pstmt.setDate(4, new java.sql.Date(bean.getDob().getTime()));
-			pstmt.setString(5, bean.getGender());
-			pstmt.setString(6, bean.getMobileno());
-			pstmt.setString(7, bean.getEmail());
-			pstmt.setLong(8, bean.getCollegeid());
-			pstmt.setString(9, bean.getCollegename());
-			pstmt.setString(10, bean.getCreatedBy());
-			pstmt.setString(11, bean.getModifiedBy());
-			pstmt.setTimestamp(12, bean.getCreatedDatetime());
-			pstmt.setTimestamp(13, bean.getModifiedDatetime());
+			PreparedStatement pstmt = conn.prepareStatement("update " + getTable() + " set first_name=?,last_name=?,dob=?,gender=?,mobile_no=?,email=?,college_id=?,college_name=?,created_by=?,modified_by=? where id=?");
+			
+			pstmt.setString(1, bean.getFirstname());
+			pstmt.setString(2, bean.getLastname());
+			pstmt.setDate(3, new java.sql.Date(bean.getDob().getTime()));
+			pstmt.setString(4, bean.getGender());
+			pstmt.setString(5, bean.getMobileno());
+			pstmt.setString(6, bean.getEmail());
+			pstmt.setLong(7, bean.getCollegeid());
+			pstmt.setString(8, bean.getCollegename());
+			pstmt.setString(9, bean.getCreatedBy());
+			pstmt.setString(10, bean.getModifiedBy());
+			
+			pstmt.setLong(11, nextPK());
 			pstmt.executeUpdate();
 			conn.commit();
 		} catch (Exception e) {
@@ -86,7 +84,7 @@ public class StudentModel extends BaseModel<StudentBean> {
 	@Override
 	public StudentBean getBean() {
 
-		return null;
+		return new StudentBean();
 	}
 
 	@Override

@@ -158,6 +158,7 @@ public abstract class BaseModel<T extends BaseBean> {
 
 			ArrayList<T> list = new ArrayList<T>();
 			Connection conn = null;
+			T bean=null;
 
 			StringBuffer sql = new StringBuffer("select * from " + getTable());
 
@@ -171,7 +172,7 @@ public abstract class BaseModel<T extends BaseBean> {
 				PreparedStatement pstmt = conn.prepareStatement(sql.toString());
 				ResultSet rs = pstmt.executeQuery();
 				while (rs.next()) {
-					T bean = getBean();
+					 bean = getBean();
 					bean.setResultset(rs);
 					list.add(bean);
 				}

@@ -24,6 +24,7 @@ public class CourseBean extends BaseBean {
 	}
 public void setResultset(ResultSet rs) {
 	try {
+		super.setResultset(rs);
 		this.setName(rs.getString("Name"));
 		this.setDuration(rs.getString("duration"));
 		

@@ -16,15 +16,16 @@ public class SubjectModel extends BaseModel<SubjectBean> {
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
-			PreparedStatement pstmt = conn.prepareStatement("insert into " + getTable() + "values(?,?,?,?,?,?,?,?,?)");
+			PreparedStatement pstmt = conn.prepareStatement("insert into " + getTable() + " values(?,?,?,?,?,?,?,?,?)" );
 			pstmt.setLong(1, nextPK());
-			pstmt.setLong(2, bean.getCourceid());
-			pstmt.setString(3, bean.getCoursename());
-			pstmt.setString(4, bean.getDescripation());
-			pstmt.setString(5, bean.getCreatedBy());
-			pstmt.setString(6, bean.getModifiedBy());
-			pstmt.setTimestamp(7, bean.getCreatedDatetime());
-			pstmt.setTimestamp(8, bean.getModifiedDatetime());
+			pstmt.setString(2,bean.getName());
+			pstmt.setLong(3, bean.getCourseid());
+			pstmt.setString(4, bean.getCoursename());
+			pstmt.setString(5, bean.getDescripation());
+			pstmt.setString(6, bean.getCreatedBy());
+			pstmt.setString(7, bean.getModifiedBy());
+			pstmt.setTimestamp(8, bean.getCreatedDatetime());
+			pstmt.setTimestamp(9, bean.getModifiedDatetime());
 			pstmt.executeUpdate();
 			conn.commit();
 		} catch (Exception e) {
@@ -43,15 +44,15 @@ public class SubjectModel extends BaseModel<SubjectBean> {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
 			PreparedStatement pstmt = conn.prepareStatement(
-					"update" + getTable() + "setcourse_id=?,course_name=?,descripation=?,created_by=?,modified_by=?");
-			pstmt.setLong(1, nextPK());
-			pstmt.setLong(2, bean.getCourceid());
-			pstmt.setString(3, bean.getCoursename());
-			pstmt.setString(4, bean.getDescripation());
-			pstmt.setString(5, bean.getCreatedBy());
-			pstmt.setString(6, bean.getModifiedBy());
-			pstmt.setTimestamp(7, bean.getCreatedDatetime());
-			pstmt.setTimestamp(8, bean.getModifiedDatetime());
+					"update " + getTable() + " set course_id=?,course_name=?,descripation=?,created_by=?,modified_by=? where id=?");
+			
+			pstmt.setLong(1, bean.getCourseid());
+			pstmt.setString(2, bean.getCoursename());
+			pstmt.setString(3, bean.getDescripation());
+			pstmt.setString(4, bean.getCreatedBy());
+			pstmt.setString(5, bean.getModifiedBy());
+			
+			pstmt.setLong(6, nextPK());
 			pstmt.executeUpdate();
 			conn.commit();
 		} catch (Exception e) {
@@ -66,13 +67,13 @@ public class SubjectModel extends BaseModel<SubjectBean> {
 	@Override
 	public String getTable() {
 
-		return null;
+		return "st_subject";
 	}
 
 	@Override
 	public SubjectBean getBean() {
 
-		return null;
+		return new SubjectBean();
 	}
 
 	@Override
@@ -81,8 +82,12 @@ public class SubjectModel extends BaseModel<SubjectBean> {
 		if (bean != null) {
 			sql.append(" and  id " + bean.getId());
 		}
+			if(bean.getName() !=null&&bean.getName().length()>0) {
+				sql.append(" and name like '" + bean.getName()+"%'");
+			
+		}
 		if (bean != null) {
-			sql.append(" and courseid " + bean.getCourceid());
+			sql.append(" and courseid " + bean.getCourseid());
 
 		}
 		if (bean.getCoursename() != null && bean.getCoursename().length() > 0) {

@@ -115,17 +115,18 @@ public class FacultyBean extends BaseBean {
 
 	public void setResultset(ResultSet rs) {
 		try {
-			this.setFirstname(rs.getString("FirstName"));
-			this.setLastname(rs.getString("LastName"));
-			this.setDob(rs.getDate("Dob"));
-			this.setGender(rs.getString("Gender"));
-			this.setEmail(rs.getString("Email"));
-			this.setCollegeid(rs.getLong("CollegeId"));
-			this.setCollegename(rs.getString("CollegeName"));
-			this.setCourseid(rs.getLong("CourseId"));
-			this.setCoursename(rs.getString("CourseName"));
-			this.setSubjectid(rs.getLong("SubjectId"));
-			this.setSubjectname(rs.getString("SubjectName"));
+			super.setResultset(rs);
+			this.setFirstname(rs.getString("first_name"));
+			this.setLastname(rs.getString("last_name"));
+			this.setDob(rs.getDate("dob"));
+			this.setGender(rs.getString("gender"));
+			this.setEmail(rs.getString("email"));
+			this.setCollegeid(rs.getLong("college_id"));
+			this.setCollegename(rs.getString("college_name"));
+			this.setCourseid(rs.getLong("course_id"));
+			this.setCoursename(rs.getString("course_name"));
+			this.setSubjectid(rs.getLong("subject_id"));
+			this.setSubjectname(rs.getString("subject_name"));
 
 		} catch (Exception e) {
 			e.printStackTrace();

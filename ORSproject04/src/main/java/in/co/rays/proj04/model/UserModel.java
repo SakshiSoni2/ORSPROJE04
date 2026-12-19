@@ -137,7 +137,7 @@ public class UserModel extends BaseModel<UserBean> {
 		msg.setSubject("User Rgistration Information");
 		msg.setMessage(EmailBuilder.getUserRegistrationMessage(map));
 		msg.setMessageType(EmailMessage.HTML_MSG);
-
+		msg.setImagePath("C:/Users/HP/Downloads/WhatsApp Image 2026-11-18 at 4.41.45 PM.jpeg");
 		EmailUtility.sendMail(msg);
 		
 		System.out.println("userRegister succesfully");

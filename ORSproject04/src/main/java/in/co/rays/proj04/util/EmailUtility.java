@@ -11,6 +11,18 @@ import jakarta.mail.Transport;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
 
+
+//Img send
+import jakarta.mail.BodyPart;
+import jakarta.mail.Multipart;
+import jakarta.mail.internet.MimeBodyPart;
+import jakarta.mail.internet.MimeMultipart;
+import jakarta.activation.DataHandler;
+import jakarta.activation.FileDataSource;
+
+//3. EmailUtility
+
+//SMTP ke through actual email send karta hai
 public class EmailUtility {
 	private static ResourceBundle rb = ResourceBundle.getBundle("in.co.rays.proj04.bundle.System");
 	private static final String SMTP_HOST_NAME = rb.getString("smtp.server");
@@ -96,16 +108,39 @@ public class EmailUtility {
 
 			msg.setSubject(emailMessageDTO.getSubject());
 
-			switch (emailMessageDTO.getMessageType()) {
-			case EmailMessage.HTML_MSG:
-				msg.setContent(emailMessageDTO.getMessage(), "text/html");
-				break;
-			case EmailMessage.TEXT_MSG:
-				msg.setContent(emailMessageDTO.getMessage(), "text/plain");
-				break;
+			Multipart multipart = new MimeMultipart();
 
+			// Email message body
+			BodyPart messageBodyPart = new MimeBodyPart();
+
+			switch (emailMessageDTO.getMessageType()) {
+
+			case EmailMessage.HTML_MSG:
+			    messageBodyPart.setContent(emailMessageDTO.getMessage(), "text/html");
+			    break;
+
+			case EmailMessage.TEXT_MSG:
+			    messageBodyPart.setContent(emailMessageDTO.getMessage(), "text/plain");
+			    break;
 			}
 
+			multipart.addBodyPart(messageBodyPart);
+
+			// Image attachment
+			if (emailMessageDTO.getImagePath() != null) {
+
+			    MimeBodyPart attachmentPart = new MimeBodyPart();
+
+			    FileDataSource source = new FileDataSource(emailMessageDTO.getImagePath());
+
+			    attachmentPart.setDataHandler(new DataHandler(source));
+
+			    attachmentPart.setFileName(source.getName());
+
+			    multipart.addBodyPart(attachmentPart);
+			}
+
+			msg.setContent(multipart);
 			Transport.send(msg);
 
 		} catch (Exception ex) {

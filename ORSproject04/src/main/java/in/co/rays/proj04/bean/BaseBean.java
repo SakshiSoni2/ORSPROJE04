@@ -54,11 +54,11 @@ public abstract class BaseBean {
 
 	public void setResultset(ResultSet rs) {
 		try {
-			this.setId(rs.getLong("ID"));
-			this.setCreatedBy(rs.getString("CREATED_BY"));
-			this.setModifiedBy(rs.getString("MODIFIED_BY"));
-			this.setCreatedDatetime(rs.getTimestamp("CREATED_DATETIME"));
-			this.setModifiedDatetime(rs.getTimestamp("MODIFIED_DATETIME"));
+			this.setId(rs.getLong("id"));
+			this.setCreatedBy(rs.getString("created_by"));
+			this.setModifiedBy(rs.getString("modified_by"));
+			this.setCreatedDatetime(rs.getTimestamp("created_datetime"));
+			this.setModifiedDatetime(rs.getTimestamp("modified_datetime"));
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}

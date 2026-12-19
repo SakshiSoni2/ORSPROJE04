@@ -4,7 +4,7 @@ import java.sql.ResultSet;
 
 public class SubjectBean extends BaseBean {
 	private String name;
-	private Long courceid;
+	private Long courseid;
 	private String coursename;
 	private String descripation;
 
@@ -16,12 +16,14 @@ public class SubjectBean extends BaseBean {
 		this.name = name;
 	}
 
-	public Long getCourceid() {
-		return courceid;
+	
+
+	public Long getCourseid() {
+		return courseid;
 	}
 
-	public void setCourceid(Long courceid) {
-		this.courceid = courceid;
+	public void setCourseid(Long courseid) {
+		this.courseid = courseid;
 	}
 
 	public String getCoursename() {
@@ -41,11 +43,13 @@ public class SubjectBean extends BaseBean {
 	}
 
 	public void setRusltset(ResultSet rs) {
+		
 		try {
-			this.setName(rs.getString("Name"));
-			this.setCourceid(rs.getLong("CourseId"));
-			this.setCoursename(rs.getString("CourseName"));
-			this.setDescripation(rs.getString("Descripation"));
+			super.setResultset(rs);
+			this.setName(rs.getString("name"));
+			this.setCourseid(rs.getLong("course_id"));
+			this.setCoursename(rs.getString("course_name"));
+			this.setDescripation(rs.getString("descripation"));
 
 		} catch (Exception e) {
 			e.printStackTrace();

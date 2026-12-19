@@ -11,10 +11,10 @@ import in.co.rays.proj04.model.UserModel;
 
 public class TestUser {
 	public static void main(String[] args) throws ParseException {
-		registeruser();
+		//registeruser();
 		// List();
 		// delete();
-		// update();
+		update();
 
 	}
 
@@ -24,7 +24,7 @@ public class TestUser {
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 		bean.setFirstname("sakshi");
 		bean.setLastname("soni");
-		bean.setLogin("madhurdhimole@gmail.com");
+		bean.setLogin("sakshisoni20082@gmail.com");
 		bean.setPassword("sakshi");
 		bean.setDob(sdf.parse("2026-02-02"));
 		bean.setMobileNo("0984873645");
@@ -73,11 +73,10 @@ public class TestUser {
 		UserBean bean = new UserBean();
 		UserModel model = new UserModel();
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-		model.update(bean);
 		bean.setId(1);
-		bean.setFirstname("ram");
+		bean.setFirstname("gita");
 		bean.setLastname("kaal");
-		bean.setLogin("ram@gmail.com");
+		bean.setLogin("fghjk@gmail.com");
 		bean.setPassword("ram");
 		bean.setDob(sdf.parse("2026-02-02"));
 		bean.setMobileNo("98765435678");

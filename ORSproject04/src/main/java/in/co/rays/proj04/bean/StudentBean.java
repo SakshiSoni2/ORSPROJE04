@@ -80,14 +80,15 @@ public class StudentBean extends BaseBean {
 
 	public void setResultset(ResultSet rs) {
 		try {
-			this.setFirstname(rs.getString("FirstName"));
-			this.setLastname(rs.getString("LastName"));
-			this.setDob(rs.getDate("Dob"));
-			this.setGender(rs.getString("Gender"));
-			this.setMobileno(rs.getString("Mobileno"));
-			this.setEmail(rs.getString("Email"));
-			this.setCollegeid(rs.getLong("CollegeId"));
-			this.setCollegename(rs.getString("CollegeName"));
+			super.setResultset(rs);
+			this.setFirstname(rs.getString("first_name"));
+			this.setLastname(rs.getString("last_name"));
+			this.setDob(rs.getDate("dob"));
+			this.setGender(rs.getString("gender"));
+			this.setMobileno(rs.getString("mobile_no"));
+			this.setEmail(rs.getString("email"));
+			this.setCollegeid(rs.getLong("college_id"));
+			this.setCollegename(rs.getString("college_name"));
 
 		} catch (Exception e) {
 			e.printStackTrace();
